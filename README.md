@@ -27,9 +27,9 @@ Also store actual images.
 3. Running the PipelineFollow these steps in order to initialize the database:
   StepScriptDescription
 
-    # python download_images.py  
+    # python scripts/download_images.py  
       Downloads 20-50 sample images into data/images/.
-    # python ingest.py 
+    # python scripts/ingestImages.py 
       Processes images through SigLIP and saves to chroma_db/.                                                        
 
 🛠️ Tech StackFrontend: 

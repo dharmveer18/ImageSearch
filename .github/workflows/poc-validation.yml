@@ -1,0 +1,22 @@
+name: POC Validation
+on: [push]
+
+jobs:
+  test-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Install dependencies
+        run: |
+          pip install chromadb sentence-transformers pillow requests
+      - name: Validate Ingest Script
+        run: |
+          # Create a dummy image for testing
+          mkdir -p data/images
+          python -c "from PIL import Image; Image.new('RGB', (100, 100)).save('data/images/test.jpg')"
+          # Run ingest
+          python ingestImages.py

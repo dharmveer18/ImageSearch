@@ -8,4 +8,5 @@ venv/
 # Project Specific
 chroma_db/
 data/images/
+concepts.json
 .DS_Store
